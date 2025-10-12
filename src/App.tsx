@@ -1,8 +1,10 @@
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
+import { Button } from '@/components/ui/button'
 import { DeviceIcon } from '@/components/DeviceIcon'
 import { StatusIndicator } from '@/components/StatusIndicator'
 import { useDeviceDetection } from '@/hooks/use-device-detection'
+import { Power } from '@phosphor-icons/react'
 
 function App() {
   const deviceInfo = useDeviceDetection()
@@ -10,19 +12,13 @@ function App() {
   // The clever logic: if you can see this page, your device is obviously on!
   const isDeviceOn = !deviceInfo.isDetecting
 
+  const handlePowerOff = () => {
+    window.location.href = 'https://youtu.be/dQw4w9WgXcQ?si=CWLhQ6nVzNyNC2H1'
+  }
+
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       <div className="w-full max-w-md mx-auto">
-        {/* Header */}
-        <div className="text-center mb-8">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-2 tracking-tight">
-            Device Status
-          </h1>
-          <p className="text-muted-foreground text-sm tracking-wide">
-            ADVANCED DETECTION SYSTEM
-          </p>
-        </div>
-
         {/* Main Card */}
         <Card className="p-8 text-center space-y-6 bg-card border-border">
           {/* Device Icon */}
@@ -53,25 +49,20 @@ function App() {
             />
           </div>
 
-          {/* Explanation */}
+          {/* Power Off Button */}
           {!deviceInfo.isDetecting && (
             <div className="pt-4 border-t border-border">
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {isDeviceOn 
-                  ? "Obviously your device is on — you're reading this!" 
-                  : "Hmm, this shouldn't be possible..."
-                }
-              </p>
+              <Button 
+                onClick={handlePowerOff}
+                variant="destructive"
+                className="w-full"
+              >
+                <Power className="w-4 h-4 mr-2" />
+                Power Off
+              </Button>
             </div>
           )}
         </Card>
-
-        {/* Footer */}
-        <div className="text-center mt-8">
-          <p className="text-xs text-muted-foreground tracking-wider">
-            POWERED BY ADVANCED LOGIC™
-          </p>
-        </div>
       </div>
     </div>
   )
